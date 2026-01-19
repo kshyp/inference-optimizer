@@ -18,8 +18,8 @@ DEFAULT_PROMPTS = [
     "Explain quantum computing briefly.",
 ]
 
-def run_benchmark(prompts: list, max_tokens: int, output_csv: str):
-    runner = InferenceRunner()
+def run_benchmark(model_name: str, prompts: list, max_tokens: int, output_csv: str):
+    runner = InferenceRunner(model_name=model_name)
     runner.load()
 
     print("\nStarting benchmark...")
@@ -66,12 +66,13 @@ def run_benchmark(prompts: list, max_tokens: int, output_csv: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Benchmark inference performance")
+    parser.add_argument("--model", type=str, default="mistralai/Mistral-7B-Instruct-v0.2", help="Model name")
     parser.add_argument("--prompts", nargs="+", default=DEFAULT_PROMPTS, help="Prompts to run")
     parser.add_argument("--max-tokens", type=int, default=100, help="Max tokens per response")
     parser.add_argument("--output", type=str, default="gpu_metrics.csv", help="Output CSV path")
     args = parser.parse_args()
 
-    run_benchmark(args.prompts, args.max_tokens, args.output)
+    run_benchmark(args.model, args.prompts, args.max_tokens, args.output)
 
 if __name__ == "__main__":
     main()
